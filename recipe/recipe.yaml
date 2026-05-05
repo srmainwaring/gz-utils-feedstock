@@ -7,8 +7,6 @@ context:
   major_version: 4
   name: gz-utils
   cxx_name: libgz-utils
-  # osx-arm64
-  spdlog_version: ">=1.17.0,<1.18.0a0"
 
 recipe:
   name: gz-utils-split
@@ -34,14 +32,14 @@ outputs:
       build:
         - ${{ compiler('cxx') }}
         - ${{ compiler('c') }}
-        #- ${{ stdlib('c') }}
+        - ${{ stdlib('c') }}
         - cmake
         - ninja
         - pkgconfig
       host:
         - libgz-cmake
         - cli11
-        - spdlog ${{ spdlog_version }}
+        - spdlog
       run:
         - cli11
       run_exports:
